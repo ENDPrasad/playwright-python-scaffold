@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "playwright-python-scaffold"
+version = "0.1.0"
+description = "Create a ready-to-run Playwright project for Python"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+playwright-python-scaffold = "playwright_python_scaffold.cli:main"
+
+[tool.setuptools.package-data]
+playwright_python_scaffold = ["template/*", "template/tests/*", "template/tests/fixtures/*"]

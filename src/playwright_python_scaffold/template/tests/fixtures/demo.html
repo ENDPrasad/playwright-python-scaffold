@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>Playwright demo</title>
+  <body>
+    <h1>Playwright demo</h1>
+    <button id="show" type="button">Show message</button>
+    <p id="message" hidden>Button clicked</p>
+
+    <form>
+      <label for="name">Name</label>
+      <input id="name" name="name" required>
+      <button type="submit">Submit</button>
+    </form>
+    <p role="status"></p>
+
+    <script>
+      document.querySelector("#show").addEventListener("click", () => {
+        document.querySelector("#message").hidden = false;
+      });
+
+      document.querySelector("form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = new FormData(event.currentTarget).get("name");
+        document.querySelector('[role="status"]').textContent = `Hello, ${name}!`;
+      });
+    </script>
+  </body>
+</html>
