@@ -37,3 +37,9 @@ You can use `--spec .` when PowerShell is already in the scaffolder checkout. A 
 Chromium is the default. Use `--browser firefox` or `--browser webkit` to select another browser, or `--skip-install` to generate files and handle setup separately.
 
 The CLI prints the test command after setup. The generated README includes manual setup and debugging commands.
+
+## Publish to TestPyPI
+
+The `publish-testpypi.yml` workflow builds and uploads the wheel and source distribution on pushes to `main`, including PR merges. Increase `version` in `pyproject.toml` in each PR you want to release. TestPyPI keeps previously uploaded files for existing versions.
+
+In the [TestPyPI project's publishing settings](https://test.pypi.org/manage/project/playwright-python-scaffold/settings/publishing/), add a GitHub Trusted Publisher with the repository owner and name, workflow filename `publish-testpypi.yml`, and environment `testpypi`. Create the matching `testpypi` environment in GitHub and restrict deployments to `main`.
